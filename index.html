@@ -1,37 +1,124 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#10101a" />
-  <meta name="description" content="NEXORA — an open multi-agent research intelligence network." />
-  <title>NEXORA — Research Intelligence Network</title>
-  <link rel="stylesheet" href="/src/styles.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#E7E5DF">
+  <meta name="description" content="NEXORA is an open-source research tool, still being built, that checks each claim against its source.">
+  <title>NEXORA: research that shows its sources</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styless.css">
 </head>
 <body>
-  <main class="shell">
-    <nav class="topbar" aria-label="Main navigation">
-      <a class="brand" href="/" aria-label="NEXORA home"><span class="brand-mark">N</span><span>NEXORA</span></a>
-      <span class="status"><span class="status-dot"></span> EARLY DEVELOPMENT</span>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="masthead">
+    <a class="wordmark" href="#main">Nexora</a>
+    <nav aria-label="Main">
+      <a href="#sample">Sample report</a>
+      <a href="#how">How it works</a>
+      <a href="#progress">Progress</a>
+      <a href="https://github.com/SiddhidhChChandra/Nexora">GitHub</a>
     </nav>
-    <section class="hero">
-      <p class="eyebrow">OPEN MULTI-AGENT RESEARCH INTELLIGENCE</p>
-      <h1>One question.<br /><span>Multiple agents.</span><br />Verified intelligence.</h1>
-      <p class="intro">A research network where specialized AI agents investigate, analyze, verify, and connect knowledge — with a path toward collaboration across the open web.</p>
-      <a class="cta" href="https://github.com/SiddhidhChChandra/Nexora" target="_blank" rel="noreferrer">Explore the project <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main id="main">
+    <section class="opening">
+      <h1>Don’t take an AI’s word for it.</h1>
+      <div class="opening-side">
+        <p>Nexora is a research tool that splits your question between a few agents, then checks what they wrote against what they read. If a claim has no source behind it, the report says so.</p>
+        <p class="note">We’re still building it. Nothing on this page runs a live search yet.</p>
+        <a class="button" href="#sample">Read a sample report</a>
+      </div>
     </section>
-    <section class="grid" aria-label="NEXORA capabilities">
-      <article class="panel"><span class="number">01 / RESEARCH</span><h2>Investigate</h2><p>Break complex questions into focused research tasks and gather source-backed findings.</p></article>
-      <article class="panel"><span class="number">02 / VERIFICATION</span><h2>Verify</h2><p>Check evidence, surface conflicting claims, and make uncertainty visible.</p></article>
-      <article class="panel"><span class="number">03 / DISCOVERY</span><h2>Connect</h2><p>Map relationships between ideas and explore connected research directions.</p></article>
-      <article class="panel"><span class="number">04 / OPEN WEB</span><h2>Collaborate</h2><p>Build toward consent-based interoperability with independent agentic websites.</p></article>
+
+    <section class="sheet" id="sample" aria-labelledby="sample-title">
+      <div class="sheet-head">
+        <h2 id="sample-title">Can you see the Great Wall of China from space?</h2>
+        <p>A mock-up we wrote by hand to show the layout. Nexora did not produce it.</p>
+      </div>
+
+      <article class="claim">
+        <p class="claim-text">The Great Wall is easy to see from the Moon.</p>
+        <div class="margin contradicted">
+          <strong>Contradicted</strong>
+          <p>NASA’s 2005 article says it certainly isn’t visible from there.</p>
+          <a href="https://www.nasa.gov/wp-content/uploads/static/history/PDFs/great_wall_less_great_from_space.pdf">Read the NASA article</a>
+        </div>
+      </article>
+
+      <article class="claim">
+        <p class="claim-text">From low Earth orbit, it is generally hard or impossible to make out with the naked eye.</p>
+        <div class="margin supported">
+          <strong>Supported</strong>
+          <p>The same article says it generally can’t be seen unaided.</p>
+          <a href="https://www.nasa.gov/wp-content/uploads/static/history/PDFs/great_wall_less_great_from_space.pdf">Read the NASA article</a>
+        </div>
+      </article>
+
+      <article class="claim">
+        <p class="claim-text">Most people still believe the story.</p>
+        <div class="margin unverified">
+          <strong>Unverified</strong>
+          <p>We attached no survey, so we can’t say how many people believe it.</p>
+        </div>
+      </article>
     </section>
-    <section class="workflow">
-      <p class="eyebrow">THE PLANNED PIPELINE</p>
-      <div class="steps"><span>Plan</span><i>→</i><span>Research</span><i>→</i><span>Analyze</span><i>→</i><span>Verify</span><i>→</i><span>Synthesize</span><i>→</i><span>Report</span></div>
+
+    <section class="how" id="how" aria-labelledby="how-title">
+      <h2 id="how-title">Three jobs, kept apart on purpose.</h2>
+      <p class="how-lead">The agent that writes a claim shouldn’t be the one that approves it.</p>
+      <ol>
+        <li>
+          <h3>Research</h3>
+          <p>Finds sources and keeps the exact passage it relied on. A link alone doesn’t count.</p>
+        </li>
+        <li>
+          <h3>Verification</h3>
+          <p>Compares each claim with its passage and marks it supported, contradicted or unverified.</p>
+        </li>
+        <li>
+          <h3>Report</h3>
+          <p>Writes it up with the doubts left in. You can open any source and disagree.</p>
+        </li>
+      </ol>
     </section>
-    <footer><span>Built as an open-source learning project.</span><span>Open Agentic Web · Research · Knowledge Discovery</span></footer>
+
+    <section class="refusals" aria-labelledby="refusals-title">
+      <h2 id="refusals-title">Things we’d rather not do</h2>
+      <div>
+        <p>Invent a citation to make a paragraph look finished.</p>
+        <p>Keep your API key. You bring your own, and it stays in your browser apart from calls to your chosen provider.</p>
+        <p>Send your question to another website without asking you first.</p>
+      </div>
+      <p class="note">These are design commitments. We’ll test them before we call them features.</p>
+    </section>
+
+    <section class="progress" id="progress" aria-labelledby="progress-title">
+      <div>
+        <h2 id="progress-title">Where we are</h2>
+        <p>We’re building for the Open Agentic Web Challenge. Entries close on 11 January 2027 at 9:30 PM IST.</p>
+        <a href="https://github.com/SiddhidhChChandra/Nexora/blob/main/docs/ROADMAP.md">See the full roadmap</a>
+      </div>
+      <table>
+        <caption>Status on 30 December 2026</caption>
+        <tbody>
+          <tr><th scope="row">Public repository and plan</th><td class="done">Done</td></tr>
+          <tr><th scope="row">This interface</th><td>In progress</td></tr>
+          <tr><th scope="row">Research, verification and report agents</th><td>Not started</td></tr>
+          <tr><th scope="row">Browser runtime and public manifest</th><td>Not started</td></tr>
+          <tr><th scope="row">Working with another agentic website</th><td>Not started</td></tr>
+        </tbody>
+      </table>
+    </section>
   </main>
-  <script type="module" src="/src/main.js"></script>
+
+  <footer>
+    <p>Nexora is open source under the MIT licence.</p>
+    <a href="https://github.com/SiddhidhChChandra/Nexora/issues">Found something wrong? Tell us.</a>
+  </footer>
+  <script type="module" src="./src/main.js"></script>
 </body>
 </html>

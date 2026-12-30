@@ -1,0 +1,90 @@
+:root {
+  --stone: #e7e5df;
+  --paper: #f3f2ee;
+  --ink: #18202b;
+  --muted: #4c535c;
+  --rule: #a9a89f;
+  --blue: #1e3fa8;
+  --green: #28603f;
+  --red: #992b1f;
+  --ochre: #745409;
+  --serif: "Newsreader", Georgia, serif;
+  --sans: "DM Sans", system-ui, sans-serif;
+  --gutter: clamp(1.25rem, 6vw, 6rem);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--stone); color: var(--ink); font: 400 1.0625rem/1.65 var(--sans); }
+
+h1, h2, h3, .wordmark, .claim-text { font-family: var(--serif); font-weight: 400; }
+h1, h2 { letter-spacing: -0.025em; line-height: 1.02; text-wrap: balance; }
+h1 { font-size: clamp(3.2rem, 9.5vw, 8.5rem); max-width: 9ch; line-height: 0.94; letter-spacing: -0.035em; }
+h2 { font-size: clamp(2.1rem, 4.5vw, 3.6rem); }
+h3 { font-size: 1.75rem; line-height: 1.2; }
+
+a { color: var(--blue); text-underline-offset: 0.25em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; background: var(--paper); padding: .5rem 1rem; }
+
+.masthead { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 1rem; margin: 0 var(--gutter); padding: 1.5rem 0 1rem; border-bottom: 1px solid var(--ink); }
+.wordmark { font-size: 1.9rem; font-style: italic; color: var(--ink); text-decoration: none; }
+nav { display: flex; flex-wrap: wrap; gap: .4rem 2rem; }
+nav a, footer a { color: var(--ink); text-decoration: none; background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat; transition: background-size .2s, color .2s; }
+nav a:hover, footer a:hover { background-size: 100% 1px; color: var(--blue); }
+
+section { padding-inline: var(--gutter); scroll-margin-top: 1.5rem; }
+
+.opening { display: grid; grid-template-columns: 7fr 4fr; gap: 3rem; align-items: end; padding-block: clamp(4rem, 11vw, 9rem) 5rem; }
+.opening-side p { margin-bottom: 1.1rem; }
+.note { color: var(--muted); font-family: var(--serif); font-style: italic; font-size: 1.15rem; }
+.button { display: inline-block; margin-top: .75rem; padding: .8rem 1.4rem; border: 1px solid var(--ink); background: var(--ink); color: var(--paper); font-weight: 600; text-decoration: none; transition: background-color .15s, color .15s; }
+.button:hover { background: transparent; color: var(--ink); }
+
+/* The report sheet: claims on the left, proof marks in the margin */
+.sheet { margin: 0 var(--gutter) 0 calc(var(--gutter) * 2); padding: clamp(1.5rem, 4vw, 4rem); background: var(--paper); border: 1px solid var(--ink); border-radius: 2px 28px 2px 2px; }
+.sheet-head { max-width: 38rem; padding-bottom: 2.5rem; }
+.sheet-head p { margin-top: 1rem; color: var(--muted); }
+.claim { display: grid; grid-template-columns: 3fr 2fr; gap: clamp(1.5rem, 5vw, 5rem); padding-block: 2.25rem; border-top: 1px solid var(--rule); }
+.claim-text { font-size: clamp(1.5rem, 2.6vw, 2.2rem); line-height: 1.35; }
+.margin { --mark: var(--ochre); border-left: 1px solid var(--mark); padding-left: 1.25rem; font-size: .95rem; }
+.margin strong { color: var(--mark); font: italic 500 1.35rem var(--serif); }
+.margin p { margin-block: .35rem; }
+.supported { --mark: var(--green); }
+.contradicted { --mark: var(--red); }
+.unverified { border-left-style: dashed; }
+
+.how { display: grid; grid-template-columns: 5fr 6fr; grid-template-rows: auto 1fr; column-gap: 5rem; padding-block: clamp(6rem, 12vw, 10rem); }
+.how-lead { grid-column: 1; margin-top: 1.5rem; max-width: 24rem; }
+.how ol { grid-column: 2; grid-row: 1 / 3; list-style: none; counter-reset: step; }
+.how li { counter-increment: step; display: grid; grid-template-columns: 3.5rem 1fr; padding-block: 1.75rem; border-top: 1px solid var(--ink); }
+.how li::before { content: counter(step); grid-row: span 2; font: italic 2.5rem/1 var(--serif); color: var(--blue); }
+.how li p { max-width: 32rem; margin-top: .4rem; }
+
+.refusals { background: var(--ink); color: var(--paper); padding-block: clamp(4rem, 8vw, 7rem); }
+.refusals div { margin: 2.5rem 0 2rem auto; max-width: 52rem; }
+.refusals div p { font: 400 clamp(1.5rem, 3vw, 2.3rem)/1.35 var(--serif); padding-block: 1.5rem; border-bottom: 1px solid #596170; }
+.refusals .note { color: #c4c7ce; max-width: 52rem; margin-left: auto; }
+
+.progress { display: grid; grid-template-columns: 4fr 7fr; gap: 3rem 5rem; padding-block: clamp(5rem, 10vw, 8rem); }
+.progress p { margin-block: 1.25rem; }
+table { width: 100%; border-collapse: collapse; align-self: start; }
+caption { text-align: left; color: var(--muted); padding-bottom: .75rem; }
+th, td { text-align: left; font-weight: 400; padding: 1rem 0; border-top: 1px solid var(--rule); }
+td { text-align: right; white-space: nowrap; padding-left: 1rem; }
+.done { color: var(--green); font-weight: 600; }
+
+footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin: 0 var(--gutter); padding-block: 2rem; border-top: 1px solid var(--ink); }
+
+@media (max-width: 800px) {
+  .opening, .claim, .progress, .how { grid-template-columns: 1fr; }
+  .how-lead { margin-bottom: 2.5rem; }
+  .how ol { grid-column: 1; grid-row: auto; }
+  .sheet { margin-inline: .75rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
